@@ -108,6 +108,47 @@ gh browse
 
 ---
 
+## Solução de erros comuns
+
+### Push rejeitado — remote tem commits que você não tem
+
+```
+! [rejected] main -> main (fetch first)
+```
+
+**Por que acontece:** o repositório remoto já tem commits que não existem no seu local (ex: README, .gitignore ou LICENSE criados pelo GitHub na hora de criar o repo, ou commits de outro colaborador). O Git recusa o push porque você perderia esse conteúdo.
+
+**Solução:**
+
+```bash
+git pull origin main --allow-unrelated-histories
+```
+
+> A flag `--allow-unrelated-histories` é necessária quando o histórico local e o remoto não têm nenhum commit em comum (foram criados separadamente). O Git faz um merge juntando os dois históricos.
+
+Se abrir o editor Vim para mensagem de merge, digite `:wq` e Enter para salvar e sair. Depois:
+
+```bash
+git push -u origin main
+```
+
+### Branch `master` ao invés de `main`
+
+```
+error: src refspec main does not match any
+```
+
+**Por que acontece:** o `git init` criou a branch como `master`, mas você tentou dar push em `main` que não existe.
+
+**Solução:**
+
+```bash
+git branch -M main
+git push -u origin main
+```
+
+---
+
 ## Comandos úteis do dia a dia
 
 | Ação | Comando |
